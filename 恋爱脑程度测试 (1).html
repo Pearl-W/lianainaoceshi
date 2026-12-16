@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你的恋爱脑，到了第几级？</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg:#FFF7E6;
+  --bg-deep:#FFEDC7;
+  --card:#FFFDF7;
+  --amber:#F7B733;
+  --amber-deep:#E89B0C;
+  --peach:#F58EA8;
+  --peach-deep:#E76A8B;
+  --ink:#4A3728;
+  --ink-soft:#8A7360;
+  --line:#F2E3C8;
+  --good:#7FB77E;
+  --shadow:0 10px 30px rgba(232,155,12,.12);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #FFE3EC 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, #FFE9B8 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+  line-height:1.7;
+}
+.serif{font-family:"Noto Serif SC","Songti SC",serif;}
+
+/* ===== 顶部导航（sticky） ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,247,230,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  max-width:960px;margin:0 auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;cursor:pointer;}
+.nav .logo .heart{
+  width:34px;height:34px;border-radius:12px;
+  background:linear-gradient(135deg,var(--amber),var(--peach));
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  box-shadow:0 4px 12px rgba(245,142,168,.35);
+}
+.nav .tag{font-size:12px;color:var(--ink-soft);background:var(--bg-deep);padding:4px 12px;border-radius:999px;}
+
+main{max-width:960px;margin:0 auto;padding:28px 20px 80px;}
+.view{display:none;animation:fadeUp .45s ease;}
+.view.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-12px) rotate(6deg);}}
+
+/* ===== 首页 ===== */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#FFFDF7 0%,#FFF3D6 55%,#FFE9EF 100%);
+  border:1px solid var(--line);border-radius:28px;
+  padding:52px 36px 44px;box-shadow:var(--shadow);
+  text-align:center;
+}
+.hero .deco{position:absolute;font-size:34px;opacity:.5;animation:floaty 5s ease-in-out infinite;}
+.hero .deco.d1{top:24px;left:7%;}
+.hero .deco.d2{top:60px;right:9%;animation-delay:1.2s;font-size:26px;}
+.hero .deco.d3{bottom:30px;left:12%;animation-delay:2s;font-size:24px;}
+.hero .deco.d4{bottom:44px;right:14%;animation-delay:.6s;}
+.hero .kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--line);color:var(--peach-deep);
+  font-size:13px;font-weight:500;padding:6px 16px;border-radius:999px;margin-bottom:20px;
+}
+.hero h1{font-size:clamp(28px,5.4vw,44px);font-weight:900;line-height:1.35;letter-spacing:1px;}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--amber-deep),var(--peach-deep));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero .sub{margin:18px auto 0;max-width:560px;color:var(--ink-soft);font-size:15px;}
+.hero .meta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px;font-size:13px;color:var(--ink-soft);}
+.hero .meta span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  border-radius:999px;transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:active{transform:scale(.97);}
+.btn-primary{
+  background:linear-gradient(120deg,var(--amber) 0%,var(--peach) 100%);
+  color:#fff;font-size:17px;padding:15px 44px;margin-top:28px;
+  box-shadow:0 8px 24px rgba(245,142,168,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(245,142,168,.5);}
+.btn-ghost{
+  background:#fff;color:var(--ink);border:1.5px solid var(--line);
+  font-size:14px;padding:10px 22px;
+}
+.btn-ghost:hover{border-color:var(--amber);}
+
+.section-title{margin:44px 0 18px;display:flex;align-items:center;gap:10px;}
+.section-title .bar{width:5px;height:22px;border-radius:3px;background:linear-gradient(var(--amber),var(--peach));}
+.section-title h2{font-size:20px;font-weight:700;}
+.section-title small{color:var(--ink-soft);font-size:13px;font-weight:400;}
+
+.blocks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.block .num{
+  font-family:"Noto Serif SC",serif;font-size:40px;font-weight:900;line-height:1;
+  background:linear-gradient(120deg,var(--amber),var(--peach));
+  -webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;
+}
+.block h3{font-size:17px;margin:10px 0 8px;display:flex;align-items:center;gap:8px;}
+.block p{font-size:13.5px;color:var(--ink-soft);}
+.block .chip{display:inline-block;margin-top:12px;font-size:12px;color:var(--peach-deep);background:#FFEFF3;border-radius:999px;padding:3px 12px;}
+
+.types-preview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.tp{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:20px 14px;text-align:center;box-shadow:var(--shadow);
+}
+.tp .emoji{font-size:32px;}
+.tp .name{font-weight:700;font-size:14.5px;margin-top:8px;}
+.tp .desc{font-size:12px;color:var(--ink-soft);margin-top:5px;line-height:1.55;}
+.notice{
+  margin-top:26px;background:#FFF9EC;border:1px dashed var(--amber);
+  border-radius:16px;padding:14px 18px;font-size:12.5px;color:var(--ink-soft);
+}
+
+/* ===== 答题页 ===== */
+.quiz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;}
+.stage-chip{
+  font-size:13px;font-weight:700;color:#fff;border-radius:999px;padding:6px 16px;
+  background:linear-gradient(120deg,var(--amber),var(--peach));
+}
+.quiz-count{font-size:13px;color:var(--ink-soft);}
+.progress{height:8px;background:var(--bg-deep);border-radius:99px;overflow:hidden;margin-bottom:26px;}
+.progress .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--peach));transition:width .35s ease;}
+.qcard{
+  background:var(--card);border:1px solid var(--line);border-radius:26px;
+  padding:34px 30px;box-shadow:var(--shadow);
+}
+.qcard .scene{font-size:12.5px;color:var(--peach-deep);background:#FFEFF3;display:inline-block;border-radius:999px;padding:3px 12px;margin-bottom:12px;}
+.qcard h2{font-size:19px;line-height:1.6;font-weight:700;margin-bottom:22px;}
+.opts{display:flex;flex-direction:column;gap:12px;}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;
+  background:#FFFaf0;border:1.5px solid var(--line);border-radius:16px;
+  padding:14px 16px;cursor:pointer;font-family:inherit;font-size:14.5px;color:var(--ink);
+  transition:all .15s ease;line-height:1.6;
+}
+.opt:hover{border-color:var(--amber);background:#FFF6DF;}
+.opt.selected{border-color:var(--peach);background:#FFEFF3;box-shadow:0 4px 14px rgba(245,142,168,.2);}
+.opt .letter{
+  flex:none;width:26px;height:26px;border-radius:50%;margin-top:1px;
+  background:#fff;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:700;color:var(--ink-soft);
+}
+.opt.selected .letter{background:linear-gradient(120deg,var(--amber),var(--peach));color:#fff;border-color:transparent;}
+.quiz-nav{display:flex;justify-content:space-between;margin-top:24px;gap:12px;}
+.quiz-tip{margin-top:16px;text-align:center;font-size:12.5px;color:var(--ink-soft);}
+
+/* ===== 结果页 ===== */
+.result-hero{
+  background:linear-gradient(150deg,#FFFDF7,#FFF3D6 60%,#FFE9EF);
+  border:1px solid var(--line);border-radius:28px;padding:40px 32px;
+  text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.result-hero .label{font-size:13px;color:var(--ink-soft);letter-spacing:3px;}
+.result-hero .type-emoji{font-size:64px;margin:14px 0 6px;display:block;}
+.result-hero h1{font-size:clamp(26px,5vw,38px);font-weight:900;}
+.result-hero .tagline{margin-top:10px;color:var(--peach-deep);font-weight:500;font-size:15px;}
+.index-wrap{margin:26px auto 0;max-width:520px;}
+.index-num{font-family:"Noto Serif SC",serif;font-size:56px;font-weight:900;line-height:1;
+  background:linear-gradient(120deg,var(--amber-deep),var(--peach-deep));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.index-num small{font-size:18px;}
+.index-bar{height:14px;border-radius:99px;background:#fff;border:1px solid var(--line);margin-top:14px;position:relative;overflow:hidden;}
+.index-bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7FB77E,#F7B733 45%,#F58EA8 75%,#E75480);transition:width 1s ease;}
+.level-chip{display:inline-block;margin-top:14px;background:#fff;border:1.5px solid var(--peach);color:var(--peach-deep);font-weight:700;font-size:14px;border-radius:999px;padding:6px 20px;}
+.index-desc{margin-top:12px;font-size:13.5px;color:var(--ink-soft);}
+
+.rcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 26px;box-shadow:var(--shadow);margin-top:16px;
+}
+.rcard .rhead{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.rcard .rnum{
+  flex:none;width:40px;height:40px;border-radius:14px;
+  background:linear-gradient(135deg,var(--amber),var(--peach));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;
+  font-family:"Noto Serif SC",serif;
+}
+.rcard .rhead h2{font-size:18px;font-weight:700;}
+.rcard .rhead small{display:block;font-size:12px;color:var(--ink-soft);font-weight:400;}
+.rcard p{font-size:14px;color:var(--ink);margin-bottom:10px;}
+.rcard p.soft{color:var(--ink-soft);font-size:13.5px;}
+.psy-tag{display:inline-block;font-size:12px;background:#FFF3D6;color:var(--amber-deep);border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;font-weight:500;}
+.quote{
+  background:#FFF9EC;border-left:4px solid var(--amber);border-radius:0 14px 14px 0;
+  padding:14px 18px;font-size:13.5px;color:var(--ink-soft);margin:14px 0;
+}
+.quote b{color:var(--ink);}
+
+.dims{display:flex;flex-direction:column;gap:14px;margin-top:6px;}
+.dim .dim-top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;}
+.dim .dim-top .val{font-weight:700;color:var(--peach-deep);}
+.dim .track{height:10px;background:var(--bg-deep);border-radius:99px;overflow:hidden;}
+.dim .track .fill{height:100%;border-radius:99px;transition:width 1s ease;}
+.dim .hint{font-size:12px;color:var(--ink-soft);margin-top:4px;}
+
+.behavior{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;background:#FFFaf0;}
+.behavior .bname{font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px;}
+.behavior .bmech{font-size:12px;color:var(--peach-deep);margin:4px 0 6px;}
+.behavior p{font-size:13px;color:var(--ink-soft);margin:0;}
+
+.advice-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.advice-list li{
+  display:flex;gap:12px;background:#FFFaf0;border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;font-size:13.5px;
+}
+.advice-list .ai{flex:none;font-size:20px;line-height:1.4;}
+.advice-list b{display:block;font-size:14px;margin-bottom:2px;}
+.advice-list span.txt{color:var(--ink-soft);}
+
+.result-actions{display:flex;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap;}
+
+footer{max-width:960px;margin:0 auto;padding:0 20px 40px;text-align:center;font-size:12px;color:var(--ink-soft);}
+.toast{
+  position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;font-size:13.5px;border-radius:999px;padding:10px 24px;
+  opacity:0;pointer-events:none;transition:all .3s ease;z-index:99;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media (max-width:680px){
+  .blocks{grid-template-columns:1fr;}
+  .types-preview{grid-template-columns:repeat(2,1fr);}
+  .hero{padding:40px 22px 36px;}
+  .qcard{padding:26px 20px;}
+  .rcard{padding:22px 18px;}
+  .nav .tag{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo" onclick="go('home')"><span class="heart">💛</span><span>恋爱脑等级鉴定所</span></div>
+    <span class="tag">18 题 · 约 3 分钟 · 心理学视角</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== 视图：首页 ===== -->
+<section id="view-home" class="view active">
+  <div class="hero">
+    <span class="deco d1">💛</span><span class="deco d2">🌷</span><span class="deco d3">✨</span><span class="deco d4">🍑</span>
+    <div class="kicker">🔥 全网都在聊「恋爱脑 vs 人间清醒」，你是哪一边？</div>
+    <h1 class="serif">你的<em>恋爱脑</em>，<br>到了第几级？</h1>
+    <p class="sub">从你在感情里的互动习惯，看见你是清醒还是上头——你的恋爱模式，和网上热议的哪种「恋爱脑名场面」最符合？测恋爱脑，其实是在照镜子。</p>
+    <div class="meta">
+      <span>📝 18 道题</span><span>⏱ 约 3 分钟</span><span>🧠 依恋理论 × 行为心理学</span><span>🪞 不批判，只看见</span>
+    </div>
+    <button class="btn btn-primary" onclick="startQuiz()">开始鉴定我的恋爱脑 →</button>
+  </div>
+
+  <div class="section-title"><span class="bar"></span><h2>你将获得什么</h2><small>结果页四大板块</small></div>
+  <div class="blocks">
+    <div class="block">
+      <div class="num">01</div>
+      <h3><span>💯</span><span>恋爱脑指数</span></h3>
+      <p>0–100 分量化你的上头程度：情绪被对方牵动多少、生活重心偏移多少、边界还剩多少，落到 5 个等级。</p>
+      <span class="chip">你在哪一级，一目了然</span>
+    </div>
+    <div class="block">
+      <div class="num">02</div>
+      <h3><span>🧩</span><span>模式匹配</span></h3>
+      <p>依据回答特征，从四种恋爱模式中匹配最像你的那一种，并用依恋理论、痴迷型爱恋等心理学知识温柔拆解成因。</p>
+      <span class="chip">四种模式，科学画像</span>
+    </div>
+    <div class="block">
+      <div class="num">03</div>
+      <h3><span>🔍</span><span>行为解读</span></h3>
+      <p>不着急定义你。逐条看见你在感情里的互动习惯：秒回焦虑、替对方找借口、忽冷忽热上钩……每个行为背后的心理机制是什么。</p>
+      <span class="chip">看见行为，而非贴标签</span>
+    </div>
+    <div class="block">
+      <div class="num">04</div>
+      <h3><span>🌱</span><span>清醒指南</span></h3>
+      <p>你在关系里哪里和「自己」错位了？给你量身定制的建议：如何既真诚投入，又守住自我，把真心用在对的人身上。</p>
+      <span class="chip">下一步怎么做，写给你</span>
+    </div>
+  </div>
+
+  <div class="section-title"><span class="bar"></span><h2>四种恋爱模式</h2><small>你会匹配到哪一种？</small></div>
+  <div class="types-preview">
+    <div class="tp"><div class="emoji">🧊</div><div class="name">清醒独立型</div><div class="desc">爱情是锦上添花<br>自我是地基</div></div>
+    <div class="tp"><div class="emoji">🌻</div><div class="name">温柔投入型</div><div class="desc">敢付出也敢表达<br>适度上头是天赋</div></div>
+    <div class="tp"><div class="emoji">🎢</div><div class="name">焦虑上头型</div><div class="desc">情绪跟着回复速度<br>坐过山车</div></div>
+    <div class="tp"><div class="emoji">🥬</div><div class="name">重度恋爱脑型</div><div class="desc">野菜警告<br>请先学会爱自己</div></div>
+  </div>
+
+  <div class="notice">💡 本测试基于公开的心理学知识（依恋理论、爱情三元理论、痴迷型爱恋、间歇性强化、自我沉默等）设计，是帮助你自我觉察的趣味工具，<b>不构成临床诊断</b>。适度的「恋爱脑」是温柔的人格特质，我们不全盘否定投入，只想帮你把真心用对地方。</div>
+</section>
+
+<!-- ===== 视图：答题 ===== -->
+<section id="view-quiz" class="view">
+  <div class="quiz-head">
+    <span class="stage-chip" id="stage-chip">第一层 · 恋爱脑指数</span>
+    <span class="quiz-count" id="quiz-count">第 1 / 18 题</span>
+  </div>
+  <div class="progress"><div class="fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="qcard">
+    <span class="scene" id="q-scene"></span>
+    <h2 id="q-title"></h2>
+    <div class="opts" id="q-opts"></div>
+  </div>
+  <div class="quiz-nav">
+    <button class="btn btn-ghost" id="btn-prev" onclick="prevQ()">← 上一题</button>
+    <button class="btn btn-ghost" id="btn-next" onclick="nextQ()" style="visibility:hidden">下一题 →</button>
+  </div>
+  <p class="quiz-tip">凭第一直觉作答最准，没有对错之分 🌷</p>
+</section>
+
+<!-- ===== 视图：结果 ===== -->
+<section id="view-result" class="view">
+  <div class="result-hero">
+    <span class="deco d1">💛</span>
+    <div class="label">你 的 鉴 定 结 果</div>
+    <span class="type-emoji" id="r-emoji"></span>
+    <h1 class="serif" id="r-type"></h1>
+    <div class="tagline" id="r-tagline"></div>
+    <div class="index-wrap">
+      <div class="index-num"><span id="r-index">0</span><small> / 100</small></div>
+      <div class="index-bar"><div class="fill" id="r-index-fill" style="width:0%"></div></div>
+      <div class="level-chip" id="r-level"></div>
+      <p class="index-desc" id="r-level-desc"></p>
+    </div>
+  </div>
+
+  <div class="rcard">
+    <div class="rhead"><span class="rnum">01</span><div><h2>恋爱脑指数解读</h2><small>你的上头程度，落在哪个区间</small></div></div>
+    <p id="r-index-text"></p>
+    <div class="dims" id="r-dims"></div>
+  </div>
+
+  <div class="rcard">
+    <div class="rhead"><span class="rnum">02</span><div><h2>模式匹配</h2><small>四种恋爱模式里，你最像这一种</small></div></div>
+    <div id="r-psy-tags"></div>
+    <p id="r-type-desc"></p>
+    <p class="soft" id="r-type-psy"></p>
+    <div class="quote" id="r-scene-quote"></div>
+    <p class="soft" id="r-type-warm"></p>
+  </div>
+
+  <div class="rcard">
+    <div class="rhead"><span class="rnum">03</span><div><h2>行为解读</h2><small>不着急定义你，先看见你在感情里的互动习惯</small></div></div>
+    <div id="r-behaviors"></div>
+  </div>
+
+  <div class="rcard">
+    <div class="rhead"><span class="rnum">04</span><div><h2>清醒指南</h2><small>你和自己错位的地方，以及未来可以怎么做</small></div></div>
+    <p class="soft" id="r-misalign"></p>
+    <ul class="advice-list" id="r-advice"></ul>
+  </div>
+
+  <div class="result-actions">
+    <button class="btn btn-primary" style="margin-top:0" onclick="copyResult()">📋 复制结果，喊朋友来测</button>
+    <button class="btn btn-ghost" onclick="restart()">🔄 再测一次</button>
+  </div>
+</section>
+
+</main>
+
+<footer>恋爱脑等级鉴定所 · 用心理学照镜子，不是给你贴标签 💛 结果仅供自我觉察参考，不构成心理诊断</footer>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+/* ================= 数据：题目 ================= */
+/* s: 恋爱脑指数分(0-3)  d: 维度分 anx焦虑追逐 sil付出沉默 obs痴迷侵入 bnd独立边界 sink沉没成本 */
+const QUESTIONS = [
+/* ---- 第一层：恋爱脑指数 Q1-6 ---- */
+{stage:1, scene:"日常 · 消息", q:"发出去的消息，对方两个小时没回。你通常在做什么？", opts:[
+  {t:"没太在意，该干嘛干嘛，回了我再看", s:0, d:{bnd:2}},
+  {t:"会瞄几眼手机，但手头的事照常推进", s:1, d:{}},
+  {t:"频繁看手机，开始琢磨是不是自己说错了什么", s:2, d:{anx:2}, flag:"reply"},
+  {t:"完全没法专注，反复点开对话框，甚至想打电话追问", s:3, d:{anx:3,obs:1}, flag:"reply"}
+]},
+{stage:1, scene:"日常 · 生活重心", q:"热恋期，朋友、爱好、工作学习的时间，你怎么分配？", opts:[
+  {t:"基本照旧，爱情是生活的加分项，不是全部", s:0, d:{bnd:2}},
+  {t:"略有压缩，但重要的事都照常进行", s:1, d:{}},
+  {t:"明显减少，大部分时间都想留给对方", s:2, d:{sil:1}, flag:"center"},
+  {t:"几乎围着对方转，其他一切都往后排", s:3, d:{sil:2,obs:1}, flag:"center"}
+]},
+{stage:1, scene:"日常 · 情绪", q:"对方今天态度冷淡了一点，你这一天会怎样？", opts:[
+  {t:"不太受影响，谁都有情绪起伏的时候", s:0, d:{bnd:2}},
+  {t:"有点在意，但能自己消化，不放大", s:1, d:{}},
+  {t:"心情明显下沉，忍不住反复复盘自己哪里做得不好", s:2, d:{anx:2}, flag:"mood"},
+  {t:"瞬间慌了，脑补出\u201c关系要完了\u201d的一百种剧情", s:3, d:{anx:3,obs:1}, flag:"mood"}
+]},
+{stage:1, scene:"日常 · 想念", q:"你会多频繁地\u201c不受控制地\u201d想起对方？", opts:[
+  {t:"想到就想到，不刻意也不失控", s:0, d:{}},
+  {t:"每天想几次，是甜甜的那种", s:1, d:{}},
+  {t:"经常走神，忍不住反复翻聊天记录回味", s:2, d:{obs:2}, flag:"intrusive"},
+  {t:"几乎一整天脑海都是TA，自己都控制不住", s:3, d:{obs:3}, flag:"intrusive"}
+]},
+{stage:1, scene:"日常 · 边界", q:"关于亲密关系里的\u201c边界感\u201d，哪种更像你？", opts:[
+  {t:"再相爱也是两个独立的人，各有天地", s:0, d:{bnd:3}},
+  {t:"亲密，但保留各自的空间和节奏", s:1, d:{bnd:1}},
+  {t:"希望彼此的生活完全透明，融为一体", s:2, d:{sil:1,anx:1}},
+  {t:"想时时刻刻黏在一起，一有距离感就慌", s:3, d:{anx:2,sil:1}}
+]},
+{stage:1, scene:"日常 · 决策", q:"做重要决定（换工作、搬城市、大额开销）时，对方意见的权重是？", opts:[
+  {t:"会参考，但决定权和责任都在我自己", s:0, d:{bnd:2}},
+  {t:"认真商量，权重不小，但保有主见", s:1, d:{}},
+  {t:"对方不同意，我基本就放弃了", s:2, d:{sil:2}, flag:"silence"},
+  {t:"完全跟着对方走，TA的方向就是我的方向", s:3, d:{sil:3}, flag:"silence"}
+]},
+/* ---- 第二层：上头的原因 Q7-14 ---- */
+{stage:2, scene:"对方忽冷忽热 → 你的反应", q:"TA热情一天、失联两天，再出现时又像没事人一样。你会？", opts:[
+  {t:"这种节奏会让我认真重新评估这段关系", s:0, d:{bnd:2}},
+  {t:"不舒服，会直接沟通我的感受和底线", s:1, d:{bnd:1}},
+  {t:"冷的时候焦虑到失眠，热的时候瞬间复活——反而更放不下了", s:3, d:{anx:2,obs:1}, flag:"whiplash"},
+  {t:"替TA解释\u201c只是太忙了\u201d，然后继续等", s:2, d:{sil:2}, flag:"excuse"}
+]},
+{stage:2, scene:"付出很多 → 你的选择", q:"你为这段关系投入了大量时间、金钱和妥协，对方回应却越来越平淡。你会？", opts:[
+  {t:"及时止损，投入不该是单向的", s:0, d:{bnd:2}},
+  {t:"减少投入，观察对方是否愿意向彼此靠近", s:1, d:{bnd:1}},
+  {t:"舍不得——都付出这么多了，现在放弃就全白费了", s:3, d:{sink:3}, flag:"sunk"},
+  {t:"加倍付出，坚信总有一天能感动TA", s:3, d:{sil:2,sink:1}, flag:"sunk"}
+]},
+{stage:2, scene:"TA伤害了你 → 你的第一反应", q:"对方做了让你受伤的事（失信、说重话、忽略你的重要时刻）。你的第一反应是？", opts:[
+  {t:"明确告诉TA：这件事踩到了我的底线", s:0, d:{bnd:2}},
+  {t:"会生气，等情绪过了再认真沟通", s:1, d:{}},
+  {t:"替TA找借口：\u201cTA也有难处，我不该计较\u201d", s:2, d:{sil:2}, flag:"excuse"},
+  {t:"先怪自己：\u201c一定是我不够好，TA才会这样\u201d", s:3, d:{sil:2,anx:1}, flag:"excuse"}
+]},
+{stage:2, scene:"需求冲突 → 你的表达", q:"你们需求不一致、你心里有委屈时，你通常会？", opts:[
+  {t:"直接表达，一起商量折中方案", s:0, d:{bnd:2}},
+  {t:"会表达，但会斟酌措辞、收敛一点", s:1, d:{}},
+  {t:"经常咽下去——怕说出来引发冲突、伤了感情", s:2, d:{sil:3}, flag:"silence"},
+  {t:"不但咽下去，还主动迎合TA的喜好，假装我也喜欢", s:3, d:{sil:3}, flag:"silence"}
+]},
+{stage:2, scene:"TA要冷静 → 你的应对", q:"对方提出\u201c我们冷静一段时间吧\u201d。你会？", opts:[
+  {t:"尊重，也把自己的生活过好，等双方都想清楚了再谈", s:0, d:{bnd:2}},
+  {t:"难受但给彼此空间，会约定一个沟通的时间", s:1, d:{bnd:1}},
+  {t:"慌了，忍不住频繁发消息，确认这段关系还在", s:3, d:{anx:3}, flag:"chase"},
+  {t:"表面答应，实际时刻关注TA的动态、揣测TA的想法", s:2, d:{anx:2,obs:2}, flag:"chase"}
+]},
+{stage:2, scene:"你眼中的TA", q:"在你心里，对方的形象更接近哪一种？", opts:[
+  {t:"有优点也有缺点，我爱的是真实的TA", s:0, d:{bnd:1}},
+  {t:"总体很好，缺点可以慢慢磨合", s:1, d:{}},
+  {t:"几乎看不到缺点，朋友提醒我时我会有点抵触", s:2, d:{obs:2}, flag:"idealize"},
+  {t:"就算TA伤害我，我记住的也只有TA的好", s:3, d:{obs:2,sil:1}, flag:"idealize"}
+]},
+{stage:2, scene:"回复变慢 → 你的归因", q:"TA的回复从秒回变成几小时一回。你的内心活动是？", opts:[
+  {t:"每个人都有自己的节奏，不解读、不脑补", s:0, d:{bnd:1}},
+  {t:"直接问一句最近是不是很忙，不猜", s:1, d:{}},
+  {t:"逐字对比聊天记录，寻找TA变心的蛛丝马迹", s:3, d:{obs:3,anx:1}, flag:"detective"},
+  {t:"开始检讨自己最近做错了什么，才让TA冷淡", s:2, d:{anx:2}, flag:"detective"}
+]},
+{stage:2, scene:"回看过去的感情", q:"回看过去的感情经历，最常出现的模式是？", opts:[
+  {t:"每一段都让我更成熟，更清楚自己要什么", s:0, d:{bnd:2}},
+  {t:"偶尔掉进相似的坑，但我能觉察并调整", s:1, d:{}},
+  {t:"总是付出更多、更舍不得放手的那一个", s:2, d:{sil:2,sink:1}, flag:"pattern"},
+  {t:"总被同一类忽冷忽热的人吸引，像逃不出的循环", s:3, d:{anx:2,obs:1}, flag:"pattern"}
+]},
+/* ---- 第三层：模式匹配 Q15-18 ---- */
+{stage:3, scene:"你的爱情观", q:"下面哪句爱情观，你最认同？", opts:[
+  {t:"\u201c有了你，我的人生锦上添花；没有你，我的人生也依旧精彩\u201d", s:0, d:{bnd:3}},
+  {t:"\u201c爱需要投入，但不能弄丢自己\u201d", s:1, d:{bnd:1}},
+  {t:"\u201c爱一个人就该毫无保留，飞蛾扑火也不后悔\u201d", s:2, d:{sil:1}},
+  {t:"\u201c没有TA，我不知道生活的意义是什么\u201d", s:3, d:{obs:2,sil:2}, flag:"meaning"}
+]},
+{stage:3, scene:"朋友劝你 → 你的反应", q:"好朋友认真劝你\u201c这段感情不值得\u201d。你会？", opts:[
+  {t:"认真听，评估TA指出的具体问题是否成立", s:0, d:{bnd:2}},
+  {t:"听进去，但最终结合自己的感受判断", s:1, d:{}},
+  {t:"表面点头，心里想\u201c你们不懂TA\u201d，继续我行我素", s:2, d:{obs:1}, flag:"defend"},
+  {t:"当场辩护，甚至为此和朋友疏远", s:3, d:{obs:2,sil:1}, flag:"defend"}
+]},
+{stage:3, scene:"假如分开", q:"如果一段感情结束，你更可能是什么状态？", opts:[
+  {t:"难过，但生活照常，允许自己慢慢消化", s:0, d:{bnd:2}},
+  {t:"消沉一阵子，主动找朋友家人陪伴撑过去", s:1, d:{}},
+  {t:"持续关注TA的动态，等一个复合的机会", s:3, d:{obs:2,sink:1}, flag:"letgo"},
+  {t:"觉得\u201c我再也不会这样爱一个人了\u201d，很久走不出来", s:3, d:{obs:2,anx:1}, flag:"letgo"}
+]},
+{stage:3, scene:"送自己一句话", q:"如果送恋爱中的自己一句话，你最想送哪句？", opts:[
+  {t:"\u201c保持自己的节奏，爱情自然会来对位置\u201d", s:0, d:{bnd:2}},
+  {t:"\u201c勇敢投入，也勇敢表达\u201d", s:1, d:{}},
+  {t:"\u201c别总委屈自己，你的感受也很重要\u201d", s:2, d:{sil:1}},
+  {t:"\u201c先学会爱自己，再学爱别人\u201d", s:3, d:{sil:1,anx:1}}
+]}
+];
+
+const STAGES = {1:"第一层 · 恋爱脑指数", 2:"第二层 · 上头的原因", 3:"第三层 · 模式匹配"};
+
+/* ================= 数据：等级 ================= */
+const LEVELS = [
+  {min:0,  name:"Lv.0 清醒观察员", desc:"你的恋爱脑几乎处于休眠状态，自我稳稳在线。", text:"你的情感投入非常克制，自我边界清晰完整。爱情对你而言是生活的一部分而非全部——这在心理学上接近安全型依恋的\u201c我好，你也好\u201d状态。唯一要留意的是：清醒不等于疏离，别让理性挡住了真诚靠近的机会。"},
+  {min:21, name:"Lv.1 微醺心动级", desc:"会心动、会上头，但生活的方向盘还握在自己手里。", text:"你有健康的激情之爱（Passionate love）——心理学研究发现，热恋时大脑奖赏系统被激活、满脑子都是对方，本就是爱情的自然阶段。你的可贵之处在于：上头的同时，朋友、事业、爱好都还在原位。"},
+  {min:41, name:"Lv.2 明显上头级", desc:"情绪开始被对方牵动，生活重心悄悄偏移。", text:"你正处在\u201c热恋投入\u201d和\u201c失衡依恋\u201d的分水岭上。心理学提醒：健康的热恋期过后，注意力会重新分配回生活各处；如果长期只围着一个人转，就要留意了。现在照镜子，正是最好的时机。"},
+  {min:61, name:"Lv.3 深度恋爱脑", desc:"对方的一举一动，几乎决定你的晴雨表。", text:"你的状态已接近心理学说的痴迷型爱恋（Limerence）：侵入性思维、情绪过山车、把对方完美化。这不是\u201c太爱对方\u201d，心理医生的临床观察是——往往是不够爱自己，需要靠对方的回应确认自己值得被爱。看见这一点，就是改变的开始。"},
+  {min:81, name:"Lv.4 全心沉浸警报", desc:"野菜警告🥬 你在关系里几乎弄丢了自己。", text:"先抱抱你。你的答案呈现出高度失衡的依恋状态：生活重心、情绪、自我价值几乎全部押在对方身上。心理学研究指出，这种状态长期持续容易引发失眠、焦虑等身心预警。请记住：这不是性格缺陷，是内心那个\u201c害怕不被爱\u201d的部分在呼救。如果它已让你长期痛苦，寻求专业心理支持是很勇敢的选择。"}
+];
+
+/* ================= 数据：四种模式 ================= */
+const TYPES = {
+  sober:{
+    emoji:"🧊", name:"清醒独立型", tagline:"爱情是锦上添花，自我是地基",
+    tags:["安全型依恋倾向","高自我分化","亲密与独立平衡"],
+    desc:"你在关系里既能真诚靠近，也能安然独处。对方的回复速度不决定你的心情，朋友的意见你能听进去，重要决定你自己拍板。你信奉的是\u201c有了你我的人生锦上添花，没有你我的人生也依旧精彩\u201d。",
+    psy:"心理学怎么看：你的模式接近安全型依恋——既相信自己值得被爱，也相信对方可靠可亲近，可以在\u201c做自己\u201d和\u201c进入关系\u201d之间自由切换。鲍文家庭系统理论中的\u201c自我分化\u201d能力在你身上体现明显：不被伴侣的情绪裹挟，也不用关系的起伏定义自我价值。",
+    scene:"网友名场面对照：你就是热梗里\u201c为王宝钏重写结局\u201d的那批人——\u201c拒绝挖野菜，拒绝恋爱脑，开启自己的事业\u201d。全网玩梗劝退恋爱脑时，你大概是转发得最顺手的那个。",
+    warm:"小提醒：清醒是你的铠甲，但别让铠甲长在身上。爱情本来就与\u201c绝对清醒\u201d绝缘，偶尔允许自己感性一点、依赖一点，不是失控，是亲密。",
+    misalign:"你的错位风险不在\u201c过度投入\u201d，而可能在\u201c过度自持\u201d：习惯什么都自己扛，让对方找不到被需要的位置，亲密感反而升温慢。",
+    advice:[
+      {i:"🌡️", b:"给感性留个口子", t:"每周留一段\u201c不谈正事只谈感受\u201d的相处时间，主动说说你的脆弱和需要——自我暴露是亲密的催化剂。"},
+      {i:"🤝", b:"练习\u201c麻烦\u201d对方", t:"适度请对方帮个小忙、给你出个主意。被需要感是关系的黏合剂，独立不等于事事不求人。"},
+      {i:"🧭", b:"清醒地选择，勇敢地投入", t:"你的判断力已经在线，遇到对的人时，允许自己进入\u201c微醺心动\u201d状态——激情之爱本就是爱情必不可少的成分。"}
+    ]
+  },
+  gentle:{
+    emoji:"🌻", name:"温柔投入型", tagline:"敢付出也敢表达，适度上头是天赋",
+    tags:["激情之爱→相伴之爱","共情力强","投入而不失自我"],
+    desc:"你谈恋爱是认真投入的：会想念、会心动、会为对方花心思，但朋友还在联系、爱好没有荒废、底线也还立着。有委屈你会说，有分歧你会谈。你的爱情正在从热烈的激情之爱，稳稳走向温暖的相伴之爱。",
+    psy:"心理学怎么看：心理医生的临床经验是\u201c适度的恋爱脑是善良柔软的人格特质\u201d——共情能力强、心思细腻、真诚坦荡。研究表明，随着相处时间变长，激情之爱会自然转化为更理性温暖的相伴之爱（Companionate love），你正走在这条健康曲线上。",
+    scene:"网友名场面对照：网上说\u201c恋爱脑人人都有过\u201d，说的就是你的热恋期——上头是真的，但热恋期一过，你会自然把注意力分回生活各处。这正是心理学区分\u201c健康投入\u201d和\u201c失衡恋爱脑\u201d的关键分水岭。",
+    warm:"小提醒：你的温柔很珍贵，但要留意\u201c偶尔咽下去的委屈\u201d别攒成习惯。自我沉默往往不是从大事开始的，而是从一次次\u201c算了，不说了\u201d开始的。",
+    misalign:"你的错位风险是\u201c温柔滑坡\u201d：状态好时你是健康投入，但遇到忽冷忽热的对象或压力期，容易滑向过度妥协——把\u201c懂事\u201d当成维持关系的唯一方式。",
+    advice:[
+      {i:"🗣️", b:"委屈不过夜", t:"小的不舒服当周就说出来，用\u201c我感到……我希望……\u201d的句式表达，别攒到爆发或心冷。"},
+      {i:"⚖️", b:"定期盘点\u201c投入天平\u201d", t:"每月问自己一次：这段时间谁在主动？我的爱好和朋友还在吗？天平轻微倾斜正常，长期单向就要谈一谈。"},
+      {i:"🚨", b:"识别忽冷忽热信号", t:"如果对方的热情变得不可预测、你开始靠\u201c等回复\u201d过日子——那是间歇性强化在钩住你，不是你不够好。及时沟通或止损。"}
+    ]
+  },
+  anxious:{
+    emoji:"🎢", name:"焦虑上头型", tagline:"情绪跟着回复速度，坐过山车",
+    tags:["焦虑型依恋倾向","间歇性强化敏感","追逐—退缩循环"],
+    desc:"你爱得用力：秒回是安全感，已读不回是警报。对方一冷淡你就复盘自己，一热情你就瞬间复活。你不是不想清醒，是那种\u201c不确定TA还在不在乎我\u201d的感觉太难熬，只能靠一次次确认来止痒。",
+    psy:"心理学怎么看：你的模式呈现焦虑型依恋的核心特征——\u201c我不好，你好\u201d：极度渴望亲密、恐惧被抛弃，对关系信号高度敏感，需要对方的回应确认自身价值。而\u201c忽冷忽热反而更上头\u201d是间歇性强化在起作用：不确定的奖励比稳定的奖励更让人上瘾，就像老虎机。若再遇上回避型伴侣，就会掉进\u201c你追我逃\u201d的经典循环：你越追，TA越逃；TA越逃，你越追。",
+    scene:"网友名场面对照：热议里\u201c要求对象醒着必须秒回\u201d\u201c没接电话就疯狂脑补被抛弃\u201d的新闻主角，就是焦虑上头的极端版本。你可能没到那个程度，但\u201c盯着对话框等回复\u201d的心跳加速，你懂。",
+    warm:"想对你说：焦虑型依恋不是性格缺陷，它是早年\u201c时而被回应、时而被忽略\u201d的环境教会你的生存策略——只是这套策略在成年人的爱情里经常误响警报。它可以被看见、被安抚、被慢慢改写。",
+    misalign:"你和自己的错位在于：把\u201c确认对方爱我\u201d当成了\u201c确认我值得被爱\u201d。于是对方的回复速度成了你自我价值的判决书——但那份价值，本来就不该由别人打分。",
+    advice:[
+      {i:"⏸️", b:"焦虑上头时，先按下90秒暂停键", t:"想连环发消息前，先离开手机90秒，做几次深呼吸，问自己：\u201c此刻是事实危险，还是警报误响？\u201d情绪的生理峰值通常撑不过一分半。"},
+      {i:"📓", b:"写\u201c事实 vs 脑补\u201d清单", t:"左边写事实（TA三小时没回），右边写脑补（TA不爱我了）。写下来你会发现：绝大多数痛苦来自右边。这是认知行为疗法的核心练习。"},
+      {i:"🧗", b:"把确认欲分给\u201c非恋爱\u201d来源", t:"运动、朋友、做成一件小事——让自我价值有多个支点，而不是全部押在一段关系上。心理学称之为提升自我分化。"},
+      {i:"💬", b:"把\u201c追问\u201d换成\u201c表达\u201d", t:"\u201c你为什么不回我\u201d换成\u201c长时间没收到回复我会有点不安，我们聊聊彼此的节奏好吗\u201d——前者引发防御，后者建立连接。"}
+    ]
+  },
+  heavy:{
+    emoji:"🥬", name:"重度恋爱脑型", tagline:"野菜警告：请先学会爱自己",
+    tags:["痴迷型爱恋倾向","自我沉默","沉没成本捆绑","恐惧驱动的承诺"],
+    desc:"你在这段关系里几乎弄丢了自己：需求咽下去、底线让出去、朋友劝了听不进去，生活围着一个人转。TA伤害你，你先替TA找借口；你想放手，又被\u201c都付出这么多了\u201d拽回来。你爱的可能已不是真实的TA，而是\u201c只要我再努力一点，就会被爱\u201d的希望。",
+    psy:"心理学怎么看：这接近特诺夫提出的痴迷型爱恋（Limerence）三特征——侵入性思维（整天都是TA）、情绪过山车（TA决定你的晴雨）、认知扭曲（完美化对方、灾难化小事、把错都归自己）。用斯滕伯格爱情三元理论看：激情是成瘾性的痴迷，亲密是单向的依附，承诺是\u201c没有你我活不下去\u201d的恐惧。而\u201c付出越多越放不下\u201d是沉没成本效应，\u201c总咽下委屈\u201d是自我沉默——两者一起把你锁在原地。",
+    scene:"网友名场面对照：王宝钏苦守寒窑挖野菜十八年，被网友奉为\u201c恋爱脑鼻祖\u201d；何以琛为初恋吃了七年自己不爱的笋。全网玩梗\u201c脖子好痒要长恋爱脑了，赶紧看王宝钏冷静一下\u201d——笑归笑，梗的内核是一句认真的提醒：单方面的无限牺牲，换不来对等的爱。",
+    warm:"最重要的一句话：心理医生说，过度恋爱脑的核心从来不是太爱对方，而是不够爱自己。这不是你的错，往往来自成长中\u201c不被无条件爱着\u201d的匮乏。真心没有错，只是它比黄金还贵，要用对地方、给对人。如果这种状态已让你长期失眠、痛苦，请考虑寻求专业心理支持——那是勇敢，不是软弱。",
+    misalign:"你和自己的错位是：把\u201c被TA需要\u201d当成\u201c我有价值\u201d的唯一证明。于是不断加码付出、不断下调底线——看似无私的付出，实际是在向关系索取\u201c我值得被爱\u201d的答案，最终两个人都被消耗。",
+    advice:[
+      {i:"🪞", b:"每天做一件\u201c只为自己\u201d的小事", t:"散步、看一集喜欢的剧、吃一顿想吃的饭——不报备、不围绕TA。重建\u201c我一个人的生活也成立\u201d的体感，是一切的起点。"},
+      {i:"🧾", b:"给沉没成本写\u201c结案陈词\u201d", t:"写下你已付出的和还想付出的，然后问：\u201c如果今天是第一天认识TA，带着现在知道的一切，我还会选择这段关系吗？\u201d过去的投入不该抵押你的未来。"},
+      {i:"🚧", b:"从最小的一条底线开始守", t:"不用一步到位。先选一件小事练习说\u201c我不愿意\u201d：不想去的聚会、不想改的计划。每守住一次，自我就回来一点。"},
+      {i:"🫂", b:"找回被恋爱挤走的支持系统", t:"主动联系一位老朋友、恢复一个旧爱好。恋爱脑最怕的不是劝，是你重新拥有\u201c关系之外的世界\u201d。"},
+      {i:"🏥", b:"痛苦超载时，找专业的人聊聊", t:"长期失眠、食欲紊乱、无法自控的焦虑，是身心在发预警。心理咨询不是\u201c有病才去\u201d，而是给内心的匮乏一个被修复的机会。"}
+    ]
+  }
+};
+
+/* ================= 数据：行为解读 ================= */
+const BEHAVIORS = {
+  reply:{name:"秒回焦虑", icon:"📱", mech:"心理机制：焦虑型依恋的\u201c信号放大器\u201d", txt:"回复速度被你解读成爱的浓度计。焦虑型依恋对关系信号高度敏感，延迟回复会触发\u201c被抛弃\u201d的旧警报——但对方可能只是在开会。"},
+  center:{name:"生活重心偏移", icon:"🌀", mech:"心理机制：亲密与独立的失衡", txt:"朋友、爱好、事业悄悄让位。心理学界定健康热恋的关键正是：激情期过后，注意力能否重新分配回生活各处。"},
+  mood:{name:"情绪晴雨表外包", icon:"🌦️", mech:"心理机制：情绪依附与灾难化思维", txt:"对方一点冷淡就引发\u201c关系要完\u201d的联想——这是认知扭曲里的\u201c灾难化\u201d：把小波动直接脑补成大结局。"},
+  intrusive:{name:"侵入性思维", icon:"💭", mech:"心理机制：痴迷型爱恋（Limerence）核心特征", txt:"不受控地想TA、反复回放聊天记录。研究发现这与大脑奖赏系统的激活有关——像\u201c戒不掉的甜\u201d，但强度长期不降就要留意。"},
+  whiplash:{name:"忽冷忽热上钩", icon:"🎰", mech:"心理机制：间歇性强化", txt:"不确定的热情比稳定的热情更让人上瘾，原理同老虎机。你放不下的可能不是TA，而是\u201c下一次热情什么时候来\u201d的悬念。"},
+  sunk:{name:"沉没成本舍不得", icon:"🧾", mech:"心理机制：沉没成本效应", txt:"\u201c都付出这么多了\u201d让你无法止损。但经济学和心理学都提醒：已花出去的成本不该决定未来的选择，该看的是\u201c继续下去值不值\u201d。"},
+  excuse:{name:"替TA找借口", icon:"🎭", mech:"心理机制：认知扭曲·完美化 + 个人化归因", txt:"TA的伤害被你翻译成\u201cTA有难处\u201d或\u201c我不够好\u201d。选择性注意让你只看见TA的好，个人化让你把关系的错都揽到自己身上。"},
+  silence:{name:"自我沉默", icon:"🤐", mech:"心理机制：自我沉默理论（Silencing the Self）", txt:"为了维持关系咽下需求和委屈。研究证实：长期自我沉默与关系满意度下降、抑郁情绪显著相关——懂事换不来爱，只会换来消失的自己。"},
+  chase:{name:"追逐确认循环", icon:"🏃", mech:"心理机制：焦虑×回避的\u201c你追我逃\u201d", txt:"TA退一步，你追三步。追逐暂时缓解焦虑，却让对方更想逃——焦虑型×回避型最经典的痛苦循环。"},
+  idealize:{name:"完美化滤镜", icon:"✨", mech:"心理机制：选择性注意", txt:"放大优点、自动过滤缺点，朋友的提醒反而让你抵触。你爱的是\u201c幻想中的TA\u201d，而真实的关系需要看见真实的对方。"},
+  detective:{name:"聊天记录考古", icon:"🔎", mech:"心理机制：过度警觉 + 个人化归因", txt:"逐字寻找\u201c变心证据\u201d、把冷淡全归因于自己。这种超警觉状态非常耗竭——它在防御失去，却在制造失去。"},
+  pattern:{name:"重复同款剧本", icon:"🔁", mech:"心理机制：依恋模式的强迫性重复", txt:"总被同一类人吸引、掉进同一个坑。早年的依恋模板在悄悄导演你的选择——看见剧本，才有机会改写剧本。"},
+  meaning:{name:"意义感单点依赖", icon:"🕯️", mech:"心理机制：自我价值的外包", txt:"\u201c没有TA生活没有意义\u201d——把存在意义押在一个人身上，是恐惧驱动的承诺，而非爱。你的意义本该有多个来源。"},
+  defend:{name:"为TA辩护到疏远朋友", icon:"🛡️", mech:"心理机制：认知失调防御", txt:"朋友的提醒和你的投入相矛盾，为了消除不适，你选择否定提醒而不是审视关系——旁观者的镜子被推开了。"},
+  letgo:{name:"分开后难以放手", icon:"🌧️", mech:"心理机制：痴迷延续 + 沉没成本", txt:"持续关注动态、等复合机会，让\u201c结束\u201d一直无法真正结束。放手的本质不是忘记，是把注意力还给自己。"}
+};
+
+/* ================= 状态与路由 ================= */
+let answers = new Array(QUESTIONS.length).fill(null);
+let cur = 0;
+let lastResult = null;
+
+function go(view){
+  location.hash = view === 'home' ? '#/' : '#/' + view;
+}
+function route(){
+  const h = location.hash.replace('#/','') || 'home';
+  const map = {home:'view-home', quiz:'view-quiz', result:'view-result'};
+  const id = map[h] || 'view-home';
+  if(h === 'result' && !lastResult){ location.hash = '#/'; return; }
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+window.addEventListener('hashchange', route);
+
+/* ================= 答题逻辑 ================= */
+function startQuiz(){
+  answers = new Array(QUESTIONS.length).fill(null);
+  cur = 0;
+  renderQ();
+  go('quiz');
+}
+function renderQ(){
+  const q = QUESTIONS[cur];
+  document.getElementById('stage-chip').textContent = STAGES[q.stage];
+  document.getElementById('quiz-count').textContent = `第 ${cur+1} / ${QUESTIONS.length} 题`;
+  document.getElementById('progress-fill').style.width = (cur / QUESTIONS.length * 100) + '%';
+  document.getElementById('q-scene').textContent = q.scene;
+  document.getElementById('q-title').textContent = q.q;
+  const box = document.getElementById('q-opts');
+  box.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((o,i)=>{
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[cur]===i ? ' selected':'');
+    b.innerHTML = `<span class="letter">${letters[i]}</span><span>${o.t}</span>`;
+    b.onclick = ()=>choose(i);
+    box.appendChild(b);
+  });
+  document.getElementById('btn-prev').style.visibility = cur===0 ? 'hidden':'visible';
+  const next = document.getElementById('btn-next');
+  next.style.visibility = answers[cur]!==null ? 'visible':'hidden';
+  next.textContent = cur===QUESTIONS.length-1 ? '查看我的鉴定结果 ✨' : '下一题 →';
+}
+function choose(i){
+  answers[cur] = i;
+  renderQ();
+  setTimeout(()=>{ if(cur < QUESTIONS.length-1){ cur++; renderQ(); } }, 260);
+}
+function prevQ(){ if(cur>0){ cur--; renderQ(); } }
+function nextQ(){
+  if(answers[cur]===null) return;
+  if(cur < QUESTIONS.length-1){ cur++; renderQ(); }
+  else finish();
+}
+
+/* ================= 计分与匹配 ================= */
+function computeResult(){
+  let raw = 0, maxRaw = 0;
+  const dims = {anx:0, sil:0, obs:0, bnd:0, sink:0};
+  const dimMax = {anx:0, sil:0, obs:0, bnd:0, sink:0};
+  const flags = {};
+  QUESTIONS.forEach((q,qi)=>{
+    maxRaw += Math.max(...q.opts.map(o=>o.s));
+    for(const k in dimMax){
+      dimMax[k] += Math.max(0, ...q.opts.map(o=>o.d[k]||0));
+    }
+    const sel = q.opts[answers[qi]];
+    raw += sel.s;
+    for(const k in sel.d){ dims[k] += sel.d[k]; }
+    if(sel.flag){ flags[sel.flag] = (flags[sel.flag]||0) + 1; }
+  });
+  const idx = Math.round(raw / maxRaw * 100);
+  const N = {};
+  for(const k in dims){ N[k] = dimMax[k] ? Math.round(dims[k]/dimMax[k]*100) : 0; }
+
+  let type;
+  if(idx >= 62 && (N.obs >= 45 || N.sil >= 45)) type = 'heavy';
+  else if(N.anx >= 45 && idx >= 35) type = 'anxious';
+  else if(idx >= 26 && N.bnd < 65) type = 'gentle';
+  else if(idx >= 45 && N.bnd >= 65) type = 'gentle';
+  else type = 'sober';
+
+  const level = [...LEVELS].reverse().find(l=>idx >= l.min);
+  const flagList = Object.entries(flags).sort((a,b)=>b[1]-a[1]).map(e=>e[0]).slice(0,4);
+  return {idx, N, type, level, flagList};
+}
+
+function finish(){
+  lastResult = computeResult();
+  renderResult(lastResult);
+  go('result');
+}
+
+/* ================= 结果渲染 ================= */
+function renderResult(r){
+  const t = TYPES[r.type];
+  document.getElementById('r-emoji').textContent = t.emoji;
+  document.getElementById('r-type').textContent = t.name;
+  document.getElementById('r-tagline').textContent = t.tagline;
+  document.getElementById('r-level').textContent = r.level.name;
+  document.getElementById('r-level-desc').textContent = r.level.desc;
+  document.getElementById('r-index-text').textContent = r.level.text;
+
+  document.getElementById('r-psy-tags').innerHTML = t.tags.map(x=>`<span class="psy-tag">${x}</span>`).join('');
+  document.getElementById('r-type-desc').textContent = t.desc;
+  document.getElementById('r-type-psy').textContent = t.psy;
+  document.getElementById('r-scene-quote').innerHTML = `<b>${t.scene.split('：')[0]}：</b>${t.scene.split('：').slice(1).join('：')}`;
+  document.getElementById('r-type-warm').textContent = t.warm;
+  document.getElementById('r-misalign').textContent = t.misalign;
+
+  const dimDefs = [
+    {k:'anx', name:'焦虑追逐', color:'#E76A8B', hint:'越高说明越依赖对方的回应确认安全感'},
+    {k:'sil', name:'付出沉默', color:'#F7B733', hint:'越高说明越习惯咽下需求、迎合对方'},
+    {k:'obs', name:'痴迷侵入', color:'#C77DDB', hint:'越高说明对方越占据你不受控的思绪'},
+    {k:'bnd', name:'独立边界', color:'#7FB77E', hint:'越高说明自我越稳，这是你的保护因子'}
+  ];
+  document.getElementById('r-dims').innerHTML = dimDefs.map(d=>`
+    <div class="dim">
+      <div class="dim-top"><span>${d.name}</span><span class="val">${r.N[d.k]}%</span></div>
+      <div class="track"><div class="fill" style="width:0%;background:${d.color}" data-w="${r.N[d.k]}"></div></div>
+      <div class="hint">${d.hint}</div>
+    </div>`).join('');
+
+  const bh = document.getElementById('r-behaviors');
+  if(r.flagList.length){
+    bh.innerHTML = r.flagList.map(f=>{
+      const b = BEHAVIORS[f];
+      return `<div class="behavior">
+        <div class="bname"><span>${b.icon}</span><span>${b.name}</span></div>
+        <div class="bmech">${b.mech}</div>
+        <p>${b.txt}</p>
+      </div>`;
+    }).join('');
+  } else {
+    bh.innerHTML = `<div class="behavior">
+      <div class="bname"><span>🌤️</span><span>没有明显的失衡信号</span></div>
+      <div class="bmech">心理机制：亲密与独立的动态平衡</div>
+      <p>你的回答里没有触发典型的上头行为信号——你能投入，也能自持。保持这份平衡，同时允许自己偶尔感性，就是最好的状态。</p>
+    </div>`;
+  }
+
+  document.getElementById('r-advice').innerHTML = t.advice.map(a=>`
+    <li><span class="ai">${a.i}</span><span><b>${a.b}</b><span class="txt">${a.t}</span></span></li>`).join('');
+
+  // 数字与条形动画
+  setTimeout(()=>{
+    document.getElementById('r-index-fill').style.width = r.idx + '%';
+    document.querySelectorAll('#r-dims .fill').forEach(el=>{ el.style.width = el.dataset.w + '%'; });
+    const numEl = document.getElementById('r-index');
+    let n = 0; const step = Math.max(1, Math.round(r.idx/40));
+    const timer = setInterval(()=>{
+      n += step;
+      if(n >= r.idx){ n = r.idx; clearInterval(timer); }
+      numEl.textContent = n;
+    }, 28);
+  }, 120);
+}
+
+/* ================= 分享与重测 ================= */
+function copyResult(){
+  const r = lastResult, t = TYPES[r.type];
+  const text = `【恋爱脑等级鉴定】我的恋爱脑指数：${r.idx}/100（${r.level.name}）\n匹配模式：${t.emoji} ${t.name}——${t.tagline}\n你的恋爱脑到了第几级？18道题，来照照镜子 → ${location.href.split('#')[0]}`;
+  const done = ()=>toast('结果已复制，快去喊朋友来测 💛');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ toast('复制失败，请手动截图分享'); }
+  document.body.removeChild(ta);
+}
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+function restart(){ startQuiz(); }
+
+route();
+</script>
+</body>
+</html>
+<!-- （注：内容由AI生成） -->
